@@ -8,11 +8,12 @@ jobs:
   install:
     runs-on: macos-latest
     steps:
-      - name: Install from the tap
+      - name: Install with the README command
+        run: brew install --cask cangogs/tap/check-it-grammatically
+      - name: Audit
         run: |
-          brew tap cangogs/tap
+          brew trust cangogs/tap
           brew audit --cask cangogs/tap/check-it-grammatically
-          brew install --cask cangogs/tap/check-it-grammatically
       - name: Check signature and notarization
         run: |
           codesign --verify --deep --strict "/Applications/Check it Grammatically.app"
