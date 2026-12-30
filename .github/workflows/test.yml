@@ -1,0 +1,22 @@
+name: Test cask
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-latest
+    steps:
+      - name: Install from the tap
+        run: |
+          brew tap cangogs/tap
+          brew audit --cask cangogs/tap/check-it-grammatically
+          brew install --cask cangogs/tap/check-it-grammatically
+      - name: Check signature and notarization
+        run: |
+          codesign --verify --deep --strict "/Applications/Check it Grammatically.app"
+          xcrun stapler validate "/Applications/Check it Grammatically.app"
+          spctl --assess --type execute -vv "/Applications/Check it Grammatically.app"
+      - name: Uninstall
+        run: brew uninstall --cask check-it-grammatically
